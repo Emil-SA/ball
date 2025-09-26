@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app"></div>
+    <script>
+        let ballin = ["i neste speil du ser er det en kjekk person", "stå for noe","gjør ting"];
+        let html = "";
+        let oldI = null;
+        drawView()
+
+        function drawView(){
+            document.getElementById('app').innerHTML = /*html*/ `
+            <button onclick="rubBall()"> touch ball </button>
+            <div id="result"> </div>
+            
+            `
+        }
+
+        function rubBall(){
+            let i = Math.floor(Math.random()* ballin.length)
+            if(oldI === i){
+                
+                console.log("i ran");
+                html = ballin[i]
+                return rubBall()
+            }else{
+            
+            
+            html = ballin[i]
+        }
+            
+            document.getElementById("result").innerHTML = html;
+            oldI = i
+
+            console.log(html);
+
+            
+            
+        }
+        function fix(){
+            
+        }
+
+
+
+    </script>
+</body>
+</html>
